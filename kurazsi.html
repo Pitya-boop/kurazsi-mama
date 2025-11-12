@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bertolt Brecht: Kurázsi mama és gyermekei</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(15, 23, 42, 0.45);
+      --accent: #f97316;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --radius: 1.5rem;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0%, #020617 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(2, 6, 23, 0.45);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .8rem 1.2rem;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: .9rem;
+      transition: .25s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .hero {
+      max-width: 1100px;
+      margin: 2.5rem auto 1rem;
+      padding: 0 1.2rem;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 40rem;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.1);
+      color: var(--accent);
+      padding: .35rem .8rem;
+      border-radius: 9999px;
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: .9rem;
+    }
+    .hero-card {
+      background: radial-gradient(circle, rgba(248, 250, 252, 0.05), rgba(2, 6, 23, 0.1));
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      border-radius: 1.3rem;
+      padding: 1.2rem 1.4rem 1.1rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+    .meta-item {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.03);
+      border-radius: 1rem;
+      padding: .6rem .8rem;
+    }
+    .section {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.2rem;
+    }
+    .section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.04);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.1rem 1.2rem;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      min-height: 170px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,.3);
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: .45rem;
+      font-size: 1.02rem;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.2rem 3rem;
+      color: #64748b;
+      font-size: .8rem;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+    .modal-content {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.6rem 1.3rem;
+      max-width: 650px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .modal-content h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text);
+      padding: .35rem .8rem;
+      border-radius: .5rem;
+      float: right;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      background: rgba(255,255,255,0.03);
+    }
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Kurázsi mama</div>
+      <nav id="nav">
+        <a href="#keletkezes">Keletkezés</a>
+        <a href="#epikus">Epikus színház</a>
+        <a href="#szereplok">Szereplők</a>
+        <a href="#zarlat">Zárlat</a>
+      </nav>
+      <button class="mobile-toggle" onclick="toggleNav()">☰</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero">
+      <div>
+        <div class="tag">Bertolt Brecht • 1938–1939</div>
+        <h1>Kurázsi mama és gyermekei</h1>
+        <p>
+          Brecht híres tézisdrámája, amely a harmincéves háború környezetébe helyezve mutatja meg,
+          hogy a háború minden emberi értéket felőröl – még az anyai szeretetet is.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h2>Mit találsz itt?</h2>
+        <p class="muted">
+          Összefoglaló a mű keletkezéséről, epikus színházi eszközeiről,
+          a szereplők szerepéről és a zárlat tanulságáról.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-item">
+            <div class="muted">Idő</div>
+            <div>1624–1636</div>
+          </div>
+          <div class="meta-item">
+            <div class="muted">Műfaj</div>
+            <div>Epikus színház</div>
+          </div>
+          <div class="meta-item">
+            <div class="muted">Tézis</div>
+            <div>Háború = értékvesztés</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="keletkezes" class="section">
+      <h2>Keletkezés és háttér</h2>
+      <div class="grid">
+        <div class="card" onclick="openModal(this)" data-full="Brecht 1938–1939-ben írta a darabot skandináviai száműzetése alatt. Európában ekkor már érezhető volt egy újabb nagy háború közeledése, ezért a szerző a 17. századi harmincéves háború történelmi díszlete mögé rejtve a saját korának fenyegető problémáiról is beszélt.">
+          <h3>1. A megírás körülményei</h3>
+          <p class="muted">Száműzetésben született mű, a közelgő II. világháború árnyékában.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="A cselekmény 1624 és 1636 között játszódik, a harmincéves háború egyik hosszabb szakaszában. A háborút nem mint hősi eseményt, hanem mint az emberek életét szétziláló mindennapi állapotot mutatja be: fosztogatás, ellátás, katonák, menekülés.">
+          <h3>2. Történelmi díszlet</h3>
+          <p class="muted">A harmincéves háború ideje szolgál történelmi keretként.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="A darab egyik közvetlen irodalmi előzménye Grimmelshausen 1669-es regénye, A kalandos Simplicissimus. Ennek egyik része egy Kurázsi nevű csavargó történetét beszéli el. Brecht ezt az alakot vette át, de női főszereplőt formált belőle, és a hangsúlyt áthelyezte a háború erkölcsi rombolására.">
+          <h3>3. Irodalmi előzmény</h3>
+          <p class="muted">Grimmelshausen regényfigurája adta az ötletet.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="A darab tézise: háborús viszonyok között nincsenek érintetlen emberi értékek. Aki a háborúból akar megélni, végül maga is hozzájárul ahhoz a rendszerhez, ami tönkreteszi őt és a családját. Kurázsi mama pont így veszíti el sorban gyermekeit.">
+          <h3>4. A darab tézise</h3>
+          <p class="muted">A háború minden értéket felőröl – még az anyaiságot is.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="epikus" class="section">
+      <h2>Epikus színházi sajátosságok</h2>
+      <div class="grid">
+        <div class="card" onclick="openModal(this)" data-full="A darab 12 jelenetből áll, amelyek lazán kapcsolódnak egymáshoz. Nem egyetlen nagy konfliktus ível végig rajta, hanem különböző élethelyzetekben látjuk Kurázsi mamát, ahogy a háborúhoz viszonyul. Ez a mozaikszerű szerkezet tipikus Brechtre.">
+          <h3>5. 12 jelenetes szerkezet</h3>
+          <p class="muted">Nem a klasszikus hármas egységet követi, hanem mozaikszerű.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="Brecht nem azt akarta, hogy a néző beleélje magát és együtt sírjon a szereplőkkel. Inkább azt, hogy kívülről nézze a történetet és gondolkodjon azon, mit jelentenek a látott jelenségek a társadalomról. Ezért vannak elidegenítő eszközök: feliratok, songok, színpadi kiírások.">
+          <h3>6. Elidegenítő effektusok</h3>
+          <p class="muted">A nézőt kizökkenti, hogy gondolkodjon, ne csak átéljen.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="A jelenetek sokszor előre közlik, mi fog történni. Így nem a meglepetés a fontos, hanem az, hogy a néző meglássa: a háború logikája mindig ugyanoda vezet. A cselekmény így inkább bizonyítás, mint izgalom.">
+          <h3>7. Tézisdráma</h3>
+          <p class="muted">A jelenetek a központi állítást igazolják.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="A szereplők sokszor dalra fakadnak (songok), amelyek kommentálják az előző jelenetet vagy előrejelzik a következőt. Ezek a dalok keretbe foglalják a történetet, és néha cinikusan vagy keserűen fogalmazzák meg a darab tanulságát.">
+          <h3>8. Songok szerepe</h3>
+          <p class="muted">A dalok magyaráznak és eltávolítanak egyszerre.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="szereplok" class="section">
+      <h2>Szereplők</h2>
+      <div class="grid">
+        <div class="card" onclick="openModal(this)" data-full="Kurázsi mama (Anna Fierling) markotányosnő, aki a háborúból él: szekerén árut hord a katonáknak, így tartja fenn magát és három gyermekét. Tragéfiája, hogy az üzlet és az anyaság nem fér össze: miközben pénzt keres, sorra elveszíti gyermekeit. A háborút szidja is meg nem is, mert nélküle nem lenne bevétele.">
+          <h3>9. Kurázsi mama alakja</h3>
+          <p class="muted">Egyszerre anya és üzletasszony – ez okozza a tragédiát.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="Eilif a legidősebb fiú, akit bátor katonai tette miatt először megdicsérnek. Később ugyanazért a tettért – mert békésebb időszak van – kivégzik. Nem érti meg, hogy a háború szabályai folyton változnak, és amit tegnap jutalmaztak, ma büntetik. Ő az értelmetlen háborús hősiesség példája.">
+          <h3>10. Eilif tragédiája</h3>
+          <p class="muted">A háborúban hős, békében bűnös – ezért hal meg.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="Stüsszi (a „jó fiú”) becsületes, tiszta lelkű, és nem tud alkalmazkodni a háború kegyetlenségéhez. Egy igazságtalanság miatt szólal fel, és ezért kivégzik. Az ő sorsa azt mutatja, hogy háborúban a becsület nem mindig érték, néha egyenesen veszélyes.">
+          <h3>11. Stüsszi sorsa</h3>
+          <p class="muted">Becsületes akar maradni, ezért pusztul el.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="Kattrin néma, ezért kevésbé tud részt venni a háborús alkudozásokban, de éppen ezért ő képviseli a tiszta, háború előtti emberi világot. A végén saját életét áldozza, hogy megmentse a város lakóit: dobolással riasztja őket. Ő az egyetlen valódi hős a darabban.">
+          <h3>12. Kattrin önfeláldozása</h3>
+          <p class="muted">A némaság a háború elnémított emberi hangja.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="zarlat" class="section">
+      <h2>Zárlat és tanulság</h2>
+      <div class="grid">
+        <div class="card" onclick="openModal(this)" data-full="A darab végén Kurázsi mama már mindhárom gyermekét elvesztette, mégsem tud leállni: tovább húzza a szekeret, mintha nem történt volna semmi. Ez az ismétlődés mutatja, hogy a háborús gazdasági kényszer erősebb, mint a személyes tragédiák.">
+          <h3>13. A szekér motívuma</h3>
+          <p class="muted">Tovább kell mennie, pedig már nincs miért.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="A darab nem úgy fejeződik be, hogy vége a háborúnak – sőt, az folytatódik. Ez Brechtnél tudatos: azt akarja, hogy a néző rájöjjön, a háború nem egyetlen esemény, hanem egy rendszer, amit az emberek maguk tartanak fenn.">
+          <h3>14. A háború folytatódik</h3>
+          <p class="muted">A történet véget ér, de a háború nem.</p>
+        </div>
+        <div class="card" onclick="openModal(this)" data-full="Brecht tanulsága egyszerű és kemény: háborús helyzetben az ember erkölcsi döntései nehezebbek, és gyakran rosszat választunk, mert élni akarunk. Kurázsi mama sem gonosz, csak túlélni akar – még akkor is, ha ezzel saját gyerekei pusztulását segíti elő.">
+          <h3>15. A fő brechti üzenet</h3>
+          <p class="muted">A túlélés vágya gyakran szembemegy az erkölccsel.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Kurázsi mama és gyermekei • Bertolt Brecht – tanulói összefoglaló weboldal
+  </footer>
+
+  
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">Bezárás</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav() {
+      const nav = document.getElementById('nav');
+      if (getComputedStyle(nav).display === 'none') {
+        nav.style.display = 'block';
+      } else {
+        nav.style.display = 'none';
+      }
+    }
+
+    
+    function openModal(card) {
+      const modal = document.getElementById('modal');
+      const body = document.getElementById('modal-body');
+
+      
+      const fullText = card.getAttribute('data-full');
+      const title = card.querySelector('h3') ? card.querySelector('h3').innerText : 'Részlet';
+
+      body.innerHTML = `<h3>${title}</h3><p>${fullText ? fullText : card.innerHTML}</p>`;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal(event) {
+      const modal = document.getElementById('modal');
+      if (event.target === modal || event.target.classList.contains('close-btn')) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
